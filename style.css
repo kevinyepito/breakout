@@ -1,0 +1,57 @@
+body {
+    display: grid;
+    background-color: black;
+    justify-content: center;
+}
+
+.tablero {
+    display: flex;
+    background-color: black;
+    justify-content: center;
+    border: 1px solid white;
+    width: 90vw;
+    height: 95vh;
+    margin-top: 2%;
+    position: relative;
+    overflow: hidden;
+}
+
+.bloque {
+    background-color: aqua;
+    width: 65px;
+    height: 50px;
+
+}
+
+.bola {
+    width: 40px;
+    height: 40px;
+    background-color: antiquewhite;
+    border-radius: 100%;
+    position: absolute;
+    bottom: 45px;
+}
+
+.barra {
+    width: 140px;
+    height: 30px;
+    background-color: aliceblue;
+    position: absolute;
+    bottom: 10px;
+}
+
+.contenedor-vidas {
+    width: 170px;
+    display: flex;
+    justify-content: left;
+    border: 1px solid white;
+
+}
+
+.vida {
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    margin: 4px;
+    border: 1px solid white;
+}
