@@ -10,10 +10,8 @@ let tablero = document.getElementsByClassName("tablero")[0];
 
 
 let bordeIzquierdo = 0;
-let bordeDerecho = tablero.offsetWidth;
 
-let bordeSuperior = tablero.offsetHeight;
-let bordeInferior = tablero.offsetTop;
+let bordeInferior = 0;
 
 
 let positionX = (tablero.offsetWidth - barra.offsetWidth) / 2;
@@ -31,12 +29,16 @@ vida3.style.backgroundColor = "white";
 
 
 barra.style.left = positionX + "px";
+barra.style.bottom = "0px"; 
 bola.style.left = barra.offsetWidth / 2;
 
 
 document.addEventListener("keydown", moverBarra);
 
 function moverBarra(e) {
+    
+    let bordeDerecho = tablero.offsetWidth; 
+
     if (e.key === "ArrowLeft" || e.key === 'a') {
         positionX -= velocidadBarra;
 
@@ -54,6 +56,7 @@ function moverBarra(e) {
     barra.style.left = positionX + "px";
     if (salidaBola === false) {
         bola.style.left = (positionX + (barra.offsetWidth / 2) - (bola.offsetWidth / 2)) + "px";
+        bola.style.bottom = (parseFloat(barra.style.bottom) + barra.offsetHeight) + "px";
     }
 
     if ((e.key === 'w' || e.key === "ArrowUp") && !salidaBola) {
@@ -74,35 +77,56 @@ function moverBola() {
         //25% del tablero en donde esta la barra
         let porcentajeTablero = barra.offsetWidth * 0.75;
 
-        bolaX = (positionX + (barra.offsetWidth / 2) - (bola.offsetWidth / 2));
-        bolaY = parseFloat(getComputedStyle(barra).bottom) + barra.offsetHeight + 5;
+        // Se obtienen las posiciones actuales de la bola
+        bolaX = parseFloat(bola.style.left);
+        bolaY = parseFloat(bola.style.bottom);
 
         if (centroBarra < (centroTablero - porcentajeTablero)) velocidadX = -Math.abs(velocidadX);
         else if (centroBarra > (centroTablero + porcentajeTablero)) velocidadX = Math.abs(velocidadX);
         else velocidadX = 0;
     }
-
+    
+    // Se usan offsetWidth y offsetHeight directamente para asegurar que se adapta al tamaño actual de la pantalla
     //chocar bola en bordes laterales
     //se agrega el + offsetwidth para que compare el lado derecho de la bola, sin eso solo compara el lado derecho 
-    if ((parseFloat(bola.style.left) <= bordeIzquierdo) || (parseFloat(bola.style.left) + bola.offsetWidth >= bordeDerecho )) {
+    if ((bolaX <= bordeIzquierdo) || (bolaX + bola.offsetWidth >= tablero.offsetWidth )) {
         velocidadX *= -1;
     }
 
 
     //chocar en limite superior
-    if (bolaY + bola.offsetHeight >= parseFloat(bordeSuperior)) {
+    if (bolaY + bola.offsetHeight >= tablero.offsetHeight) {
         velocidadY *= -1;
     }
 
-    //chocar limite inferior
-    if (parseFloat(bola.style.bottom) <= parseFloat(bordeInferior)) {
-        actualizarVida(-1);
-        iniciarBola();
+    // Límite Inferior (perder vida)
+    if (bolaY <= bordeInferior) {
+        actualizarVida(-1); 
+        
+        if (vidas > 0) {
+            iniciarBola();
+        } else {
+            salidaBola = false;
+            console.log("¡GAME OVER!");
+            return;
+        }
     }
 
+    // Colisión con la barra (solo si va hacia abajo)
+    if (velocidadY < 0 && 
+        bolaY <= parseFloat(barra.style.bottom) + barra.offsetHeight && 
+        bolaY >= parseFloat(barra.style.bottom) && 
+        bolaX + bola.offsetWidth > positionX && 
+        bolaX < positionX + barra.offsetWidth) {
+            
+        velocidadY *= -1;
 
-
-
+        // Lógica para el ángulo de rebote
+        const centroBarra = positionX + barra.offsetWidth / 2;
+        const centroBola = bolaX + bola.offsetWidth / 2;
+        const diferencia = centroBola - centroBarra;
+        velocidadX = diferencia * 0.15;
+    }
 
     //mover la bola
     bolaX += velocidadX;
@@ -117,6 +141,9 @@ function moverBola() {
 
 function actualizarVida(n) {
     vidas += n;
+
+    // Se recomienda limitar que las vidas no bajen de 0
+    if (vidas < 0) vidas = 0;
 
     switch (vidas) {
         case 3:
@@ -149,7 +176,7 @@ function actualizarVida(n) {
 function iniciarBola() {
     salidaBola = false;
     bolaX = positionX + (barra.offsetWidth / 2) - (bola.offsetWidth / 2);
-    bolaY = barra.offsetTop + barra.offsetHeight + 5; // en relación al tablero
+    bolaY = parseFloat(barra.style.bottom) + barra.offsetHeight; // en relación al tablero
 
     velocidadX = 2;
     velocidadY = 2;
@@ -157,6 +184,5 @@ function iniciarBola() {
     bola.style.left = bolaX + "px";
     bola.style.bottom = bolaY + "px";
 
-    console.log("reinicio bola", bolaY);    
+    console.log("reinicio bola", bolaY); 
 }
-
