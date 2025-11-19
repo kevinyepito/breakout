@@ -17,13 +17,12 @@ body {
 }
 
 .bloques-container {
-    position: relative;
+    position: absolute;
     top: 20px;
-    left: 0;
-    width: 100%;
-    justify-content: center;
     left: 50%;
     transform: translateX(-50%);
+    width: max-content;     /* 🔥 ahora el ancho depende del contenido */
+    height: max-content;  
 }
 
 .bloque {
