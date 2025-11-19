@@ -63,7 +63,7 @@ const bloquesContainer = document.querySelector(".bloques-container");
 
 const filas = 10;
 const columnas = 10;
-const anchoBloque = 65;
+const anchoBloque = 60;
 const altoBloque = 50;
 const espacio = 5;
 
