@@ -13,13 +13,25 @@ body {
     height: 95vh;
     margin-top: 2%;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
+}
+
+.bloques-container {
+    position: relative;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .bloque {
     background-color: aqua;
     width: 65px;
     height: 50px;
+    border: 1px solid black;
+    box-sizing: border-box;
 
 }
 
