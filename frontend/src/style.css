@@ -1,75 +1,163 @@
+/* ===== RESET PARA ESCALADO ===== */
+html,
 body {
-    display: grid;
-    background-color: black;
-    justify-content: center;
-}
-
-.tablero {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
     display: flex;
-    background-color: black;
     justify-content: center;
-    border: 1px solid white;
-    width: 75vw;
-    height: 78vh;
-    margin-top: 2%;
-    position: relative;
+    align-items: center;
     overflow: hidden;
 }
 
-.bloque {
-    background-color: aqua;
-    width: 65px;
-    height: 50px;
-    margin-top: 100px;
-
-}
-
-.bola {
-    width: 28px;
-    height: 28px;
-    background-color: rgb(255, 255, 255);
-    border-radius: 100%;
-    position: absolute;
-    bottom: 45px;
-    border: 1px solid aqua;
-    box-shadow: 0px 5px 70px 8px rgb(255, 0, 0);
-}
-
-.barra {
-    width: 150px;
-    height: 18px;
-    background-color: aliceblue;
-    position: absolute;
-    bottom: 10px;
-    border-radius: 40px/35px;
-    border: 1px solid aqua;
-    
-
-}
-
-.contenedor-vidas {
-    width: 170px;
+/* ===== CONTENEDOR GENERAL ===== */
+#root {
+    width: 100%;
+    height: 100%;
     display: flex;
-    justify-content: left;
-    border: 1px solid white;
-    margin-top: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
 
+/* ===== TABLERO RESPONSIVE ===== */
+.tablero {
+    position: relative;
+    width: 90vw;
+    /* AUMENTADO (antes 75–80vw) */
+    max-width: 1100px;
+    /* más espacio real para 10 bloques */
+    height: 80vh;
+    max-height: 900px;
+    background-color: black;
+    border: 2px solid white;
+    overflow: hidden;
+    margin-top: 10px;
+    transform-origin: top center;
+}
+
+/* ===== VIDA RESPONSIVE ===== */
+.contenedor-vidas {
+    display: flex;
+    margin-bottom: 10px;
+    gap: 6px;
 }
 
 .vida {
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-    margin: 4px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     border: 1px solid white;
+}
+
+/* ===== BLOQUES RESPONSIVE ===== */
+.bloque {
+    width: 6.5vw;
+    /* antes 7vw → más espacio para la fila */
+    max-width: 70px;
+    /* un pelito más pequeño */
+    height: 3vh;
+    max-height: 30px;
+    position: absolute;
+    border: 2px solid white;
+    box-sizing: border-box;
 }
 
 .bloques-container {
     position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%); 
+    top: 0;
+    width: 100%;
+    height: 50%;
+    display: flex;
+}
 
-    
+.bloques-inner {
+    position: relative;
+    margin: 0 auto;
+    /* ❤️ CENTRA PERFECTAMENTE */
+}
+
+
+
+
+
+/* ===== BARRA RESPONSIVE ===== */
+.barra {
+    width: 12vw;
+    /* antes 150px */
+    max-width: 150px;
+    height: 2vh;
+    /* antes 18px */
+    max-height: 18px;
+    background: white;
+    border: 1px solid aqua;
+    border-radius: 40px/35px;
+    position: absolute;
+    bottom: 10px;
+}
+
+/* ===== BOLA RESPONSIVE ===== */
+.bola {
+    width: 2.5vw;
+    max-width: 28px;
+    height: 2.5vw;
+    max-height: 28px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid aqua;
+    box-shadow: 0px 4px 40px 5px red;
+    position: absolute;
+}
+
+/* ===== INFO DEL BACKEND ===== */
+.resultado-card {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid white;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+}
+
+.marcador {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 0px 0px 8px yellow;
+}
+
+
+/* ===== RESPONSIVE PARA MÓVILES ===== */
+@media (max-width: 600px) {
+    .tablero {
+        width: 95vw;
+        height: 80vh;
+    }
+
+    .barra {
+        width: 22vw;
+    }
+
+    .bola {
+        width: 4.5vw;
+        height: 4.5vw;
+    }
+
+    .bloque {
+        width: 12vw;
+        height: 4vh;
+    }
+
+    .resultado-card {
+        font-size: 12px;
+        right: 5px;
+        top: 5px;
+    }
 
 }
